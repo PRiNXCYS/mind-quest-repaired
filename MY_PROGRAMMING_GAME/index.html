@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIND QUEST - World 6: Debugging Zone</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+</head>
+<body>
+
+  <!-- Glitch & Screen Effect Overlay -->
+  <div id="glitchOverlay" class="glitch-screen"></div>
+
+  <div class="app-container">
+
+    <!-- TOP HEADER BAR -->
+    <header class="top-header">
+      <div class="brand-section">
+        <div class="pixel-brain-logo" title="Mind Quest Cyber Brain">🧠</div>
+        <div class="title-box">
+          <h1 class="game-title">MIND QUEST</h1>
+          <h2 class="world-subtitle">World 6: Debugging Zone</h2>
+          <span class="tagline-pill">Flowchart – Find the Bug. Understand the Error. Fix the Logic.</span>
+        </div>
+      </div>
+
+      <div class="header-center-badge">
+        Game Design – World 6: Debugging Zone
+      </div>
+
+      <div class="header-controls">
+        <!-- Sound & Music -->
+        <button id="toggleSfxBtn" class="ctrl-btn" title="Toggle Sound SFX">🔊 SFX</button>
+        <button id="toggleMusicBtn" class="ctrl-btn" title="Toggle Cyber Chiptune Music">🎵 Music: OFF</button>
+        <button id="toggleCrtBtn" class="ctrl-btn" title="Toggle Retro CRT Scanlines">📺 CRT</button>
+
+        <!-- Language Selector -->
+        <div class="lang-selector-group" title="Switch Programming Language">
+          <button class="lang-btn active" data-lang="java">Java</button>
+          <button class="lang-btn" data-lang="python">Python</button>
+          <button class="lang-btn" data-lang="javascript">JS</button>
+        </div>
+
+        <!-- Vibe Sandbox -->
+        <button id="openSandboxBtn" class="ctrl-btn" style="border-color: #a855f7; color: #d8b4fe;">✨ Vibe Sandbox</button>
+        <button id="resetProgressBtn" class="ctrl-btn" style="color: #94a3b8;" title="Reset Game Progress">↺</button>
+      </div>
+    </header>
+
+    <!-- MAIN GAMEPLAY LAYOUT (Exact 1:1 Layout from user's image) -->
+    <main class="main-game-layout">
+
+      <!-- LEFT COLUMN: INTERACTIVE FLOWCHART -->
+      <aside class="flowchart-card">
+        <div id="flowchartContainer">
+          <!-- Rendered dynamically by flowchart.js -->
+        </div>
+      </aside>
+
+      <!-- RIGHT REGION (3 ROWS) -->
+      <section class="right-content-column">
+
+        <!-- ROW 1: WORLD MAP + MISSION SELECTION -->
+        <div class="row-top">
+
+          <!-- World Map -->
+          <div class="world-map-card">
+            <div class="card-header-bar">
+              <h3>🗺️ World Map</h3>
+              <span style="font-size: 11px; color: #38bdf8;">Click platforms to travel</span>
+            </div>
+            <div class="map-canvas-wrapper">
+              <canvas id="worldMapCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Mission Selection List -->
+          <div class="mission-selection-card">
+            <div class="card-header-bar">
+              <h3>🎯 Mission Selection</h3>
+              <span id="playerStarCount" style="font-size: 11px; color: #ffcc00; font-weight: bold;">3 ⭐</span>
+            </div>
+            <div class="mission-list" id="missionListContainer">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ROW 2: GAMEPLAY ARENA + FEEDBACK & LEARNING CARD -->
+        <div class="row-middle">
+
+          <!-- Gameplay Example Card -->
+          <div class="gameplay-card">
+            <div class="card-header-bar">
+              <h3>🎮 Gameplay Example – Find the Logical Error</h3>
+              <div class="mode-toggle-bar">
+                <button id="modeQuizBtn" class="mode-btn active">Multiple Choice</button>
+                <button id="modeCodeBtn" class="mode-btn">Edit Code</button>
+              </div>
+            </div>
+
+            <!-- Assistant Robot Dialogue -->
+            <div class="robot-speech-row">
+              <div class="robot-avatar">
+                <div class="robot-head">
+                  <div class="robot-eye"></div>
+                  <div class="robot-eye"></div>
+                </div>
+              </div>
+              <div class="speech-bubble" id="robotSpeechText">
+                The program should calculate the total price. But the output is wrong! What's the problem?
+              </div>
+            </div>
+
+            <div class="gameplay-body">
+              <div class="code-and-choices-grid">
+                <!-- Code Editor View -->
+                <div class="code-editor-box">
+                  <div class="code-editor-header">
+                    <span>Main.java</span>
+                    <span style="color: #64748b;">Read-Only / Inspection</span>
+                  </div>
+                  <div class="code-lines-scroll" id="codeEditorLines">
+                    <!-- Populated dynamically by app.js -->
+                  </div>
+                </div>
+
+                <!-- Answer Options (Multiple Choice) -->
+                <div class="options-grid" id="optionsContainer">
+                  <!-- Populated dynamically by app.js -->
+                </div>
+
+                <!-- Alternative: Direct Code Edit Mode -->
+                <div id="codeEditModeContainer" style="display: none;">
+                  <!-- Populated dynamically by app.js -->
+                </div>
+              </div>
+
+              <!-- Terminal Output Display -->
+              <details style="font-size: 11px; color: #94a3b8; background: #070a1a; padding: 6px 10px; border-radius: 6px; border: 1px solid #1c2759;">
+                <summary style="cursor: pointer; font-weight: bold; color: #38bdf8;">🖥️ Terminal & Compiler Diagnostics</summary>
+                <pre id="terminalOutputText" style="font-family: var(--font-code); color: #f87171; margin-top: 6px; font-size: 10.5px; white-space: pre-wrap;"></pre>
+              </details>
+
+              <!-- Submit Button -->
+              <div class="submit-btn-row">
+                <button id="submitSolutionBtn" class="action-submit-btn">
+                  Submit ▶
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feedback & Learning Card (Matching exact screenshot on right) -->
+          <div class="feedback-card state-correct" id="feedbackCard">
+            <div class="card-header-bar">
+              <h3>💡 Feedback & Learning</h3>
+            </div>
+            <div class="fb-body">
+              <div class="fb-left">
+                <div class="fb-status-badge" id="fbStatusBadge">
+                  ✓ Correct!
+                </div>
+                <p class="fb-explanation" id="fbExplanationText">
+                  The code uses subtraction (-). It should be addition (+).
+                </p>
+                <div class="try-this-box">
+                  <div class="try-lbl">Try this:</div>
+                  <div class="try-code" id="fbTryCode">int total = a + b;</div>
+                </div>
+                <div class="lightbulb-tip" id="fbTipText">
+                  Remember: Choose the right operation.
+                </div>
+                <button id="feedbackContinueBtn" class="fb-continue-btn">
+                  Continue
+                </button>
+              </div>
+
+              <!-- Cheering Pixel Boy character -->
+              <div class="fb-cheer-avatar">
+                <div class="cheer-bubble" id="fbCheerMsg">Great Debugging!</div>
+                <!-- Pixel boy illustration -->
+                <svg width="64" height="84" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Hair -->
+                  <rect x="20" y="4" width="24" height="14" fill="#45200c" />
+                  <rect x="18" y="10" width="4" height="10" fill="#45200c" />
+                  <rect x="42" y="10" width="4" height="10" fill="#45200c" />
+                  <!-- Face -->
+                  <rect x="22" y="14" width="20" height="16" fill="#ffccaa" />
+                  <!-- Eyes -->
+                  <rect x="26" y="18" width="4" height="4" fill="#111827" />
+                  <rect x="34" y="18" width="4" height="4" fill="#111827" />
+                  <!-- Smile -->
+                  <rect x="28" y="24" width="8" height="3" fill="#991b1b" />
+                  <!-- Raised Victory Fist (Right) -->
+                  <rect x="44" y="10" width="6" height="6" fill="#ffccaa" />
+                  <rect x="44" y="16" width="6" height="16" fill="#dc2626" />
+                  <!-- Body Red Hoodie -->
+                  <rect x="20" y="30" width="24" height="22" fill="#dc2626" />
+                  <rect x="30" y="30" width="4" height="22" fill="#991b1b" />
+                  <rect x="28" y="30" width="8" height="4" fill="#ffffff" />
+                  <!-- Left Arm -->
+                  <rect x="14" y="32" width="6" height="14" fill="#dc2626" />
+                  <rect x="14" y="46" width="6" height="6" fill="#ffccaa" />
+                  <!-- Blue Jeans -->
+                  <rect x="22" y="52" width="9" height="18" fill="#1d4ed8" />
+                  <rect x="33" y="52" width="9" height="18" fill="#1d4ed8" />
+                  <!-- Sneakers -->
+                  <rect x="20" y="70" width="11" height="8" fill="#ffffff" />
+                  <rect x="20" y="70" width="11" height="3" fill="#dc2626" />
+                  <rect x="33" y="70" width="11" height="8" fill="#ffffff" />
+                  <rect x="33" y="70" width="11" height="3" fill="#dc2626" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ROW 3: THREE BOTTOM DOCKS (Learning Techniques | Progress & Rewards | Key Benefits) -->
+        <div class="row-bottom">
+
+          <!-- 1. Learning Techniques -->
+          <div class="bottom-card">
+            <div class="bottom-card-title">Learning Techniques</div>
+            <div class="learning-techniques-dock">
+              <button class="dock-btn" data-tool="dry_run" title="Step-by-Step State Tracking">
+                <span class="dock-icon">🔍</span>
+                <span class="dock-lbl">Dry Run</span>
+              </button>
+              <button class="dock-btn" data-tool="trace" title="Line-by-Line Execution Trace">
+                <span class="dock-icon">🔀</span>
+                <span class="dock-lbl">Trace</span>
+              </button>
+              <button class="dock-btn" data-tool="find_bug" title="AI Cyber Bug Scanner">
+                <span class="dock-icon">🐛</span>
+                <span class="dock-lbl">Find Bug</span>
+              </button>
+              <button class="dock-btn" data-tool="test_case" title="Automated Test Cases">
+                <span class="dock-icon">🧪</span>
+                <span class="dock-lbl">Test</span>
+              </button>
+              <button class="dock-btn" data-tool="optimize" title="Code Quality & Complexity">
+                <span class="dock-icon">⚙️</span>
+                <span class="dock-lbl">Optimize</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Progress & Rewards -->
+          <div class="bottom-card">
+            <div class="bottom-card-title">Progress & Rewards</div>
+            <div class="rewards-dock-content">
+              <div class="reward-star-row">
+                <span class="big-gold-star">⭐</span>
+                <span class="reward-xp-val" id="rewardXpBadge">+100 XP</span>
+              </div>
+              <div class="xp-progress-bar-bg">
+                <div class="xp-progress-bar-fill" id="playerXpBar" style="width: 70%;"></div>
+              </div>
+              <div class="level-badge-row">
+                <span id="playerLevelText">Lv. 3 – Bug Hunter 🏆</span>
+                <span id="playerXpText">350 / 500 XP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Key Benefits -->
+          <div class="bottom-card">
+            <div class="bottom-card-title">Key Benefits</div>
+            <div class="key-benefits-content">
+              <div class="benefit-item">
+                <span class="b-check">✓</span>
+                <span>Improve Logical Thinking</span>
+              </div>
+              <div class="benefit-item">
+                <span class="b-check">✓</span>
+                <span>Learn Real Programming Skills</span>
+              </div>
+              <div class="benefit-item">
+                <span class="b-check">✓</span>
+                <span>Build Problem-Solving Ability</span>
+              </div>
+              <div class="motto-banner">
+                <span>🧠</span>
+                <span>Think. Debug. Achieve!</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- INTERACTIVE TOOL MODAL (Dry Run, Trace Code, Find Bug Scanner, Tests, Optimize) -->
+  <div class="modal-overlay" id="toolModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="toolModalTitle">Tool</h3>
+        <button class="modal-close-btn" id="closeToolModal">&times;</button>
+      </div>
+      <div class="modal-body" id="toolModalBody">
+        <!-- Injected dynamically by tools.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- BOSS VICTORY MODAL -->
+  <div class="modal-overlay" id="bossVictoryModal">
+    <div class="modal-dialog" style="border-color: #ffcc00; text-align: center;">
+      <div class="modal-header" style="background: #854d0e;">
+        <h3 style="color: #fef08a;">👑 VICTORY! GLITCHZILLA DEFEATED!</h3>
+      </div>
+      <div class="modal-body" style="padding: 24px;">
+        <div style="font-size: 54px; margin-bottom: 12px;">🏆🧠✨</div>
+        <h2 style="font-family: var(--font-pixel); font-size: 16px; color: #ffcc00; margin-bottom: 10px;">
+          WORLD 6: DEBUGGING ZONE CONQUERED!
+        </h2>
+        <p style="font-size: 13px; color: #e2e8f0; line-height: 1.5; margin-bottom: 18px;">
+          You eliminated all compiler errors, squashed logic bugs, caught runtime exceptions, repaired performance leaks, and banished GLITCHZILLA back to the null void!
+        </p>
+        <div style="background: #111a42; border: 1px solid #38bdf8; border-radius: 8px; padding: 12px; margin-bottom: 18px;">
+          <p style="font-size: 11px; color: #93c5fd;">Achievement Unlocked:</p>
+          <strong style="font-size: 14px; color: #4ade80;">Grandmaster Debugging Champion</strong>
+          <div style="font-size: 12px; color: #facc15; margin-top: 4px;">+300 XP Earned! ⭐⭐⭐</div>
+        </div>
+        <button class="action-submit-btn" onclick="document.getElementById('bossVictoryModal').classList.remove('visible')">
+          Accept Glory & Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIBE SANDBOX: CUSTOM BUG CREATOR -->
+  <div class="modal-overlay" id="sandboxModal">
+    <div class="modal-dialog" style="border-color: #a855f7;">
+      <div class="modal-header" style="background: #3b0764;">
+        <h3 style="color: #e9d5ff;">✨ Vibe Sandbox – Custom Bug Creator</h3>
+        <button class="modal-close-btn" id="closeSandboxModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 12px; color: #cbd5e1; margin-bottom: 12px;">
+          Paste your own custom code snippet and test your debugging skills in the Mind Quest engine!
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label style="font-size: 11px; font-weight: bold; color: #a5b4fc;">Challenge Title:</label>
+          <input type="text" id="customTitle" class="live-code-input" value="Custom Logic Puzzle" style="height: 32px;">
+
+          <label style="font-size: 11px; font-weight: bold; color: #a5b4fc;">Buggy Code:</label>
+          <textarea id="customCode" class="live-code-input" rows="5">let count = 0;
+for(let i=0; i<10; i++) {
+  count -= 1; // Bug: should be += 1
+}
+console.log(count);</textarea>
+
+          <label style="font-size: 11px; font-weight: bold; color: #a5b4fc;">Correct Answer Fix:</label>
+          <input type="text" id="customFix" class="live-code-input" value="count += 1;" style="height: 32px;">
+
+          <button class="action-btn" id="loadCustomBugBtn" style="margin-top: 8px;" onclick="alert('Custom puzzle loaded into Sandbox mode!'); document.getElementById('sandboxModal').classList.remove('visible');">
+            🚀 Launch In Engine
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="audio.js"></script>
+  <script src="gameData.js"></script>
+  <script src="worldMap.js"></script>
+  <script src="flowchart.js"></script>
+  <script src="tools.js"></script>
+  <script src="bossBattle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

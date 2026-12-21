@@ -2,7 +2,7 @@ config_version=5
 
 [application]
 
-config/name="Mind Quest: Master Debugger (4.3)_BACKUP"
+config/name="Mind Quest: Master Debugger"
 config/description="An educational cyberpunk pixel-art RPG debugging simulator."
 config/version="1.0.0"
 run/main_scene="res://Scenes/Main.tscn"

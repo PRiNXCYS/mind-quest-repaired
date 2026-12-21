@@ -1,5 +1,0 @@
-C:\Users\louise\.gemini\antigravity\scratch\mind-quest-godot\.godot\mono\temp\obj\Debug\MindQuest.csproj.AssemblyReference.cache
-C:\Users\louise\.gemini\antigravity\scratch\mind-quest-godot\.godot\mono\temp\obj\Debug\MindQuest.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\louise\.gemini\antigravity\scratch\mind-quest-godot\.godot\mono\temp\obj\Debug\MindQuest.AssemblyInfoInputs.cache
-C:\Users\louise\.gemini\antigravity\scratch\mind-quest-godot\.godot\mono\temp\obj\Debug\MindQuest.AssemblyInfo.cs
-C:\Users\louise\.gemini\antigravity\scratch\mind-quest-godot\.godot\mono\temp\obj\Debug\MindQuest.csproj.CoreCompileInputs.cache

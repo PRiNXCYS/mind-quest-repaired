@@ -8,6 +8,7 @@ namespace MindQuest.Debugging
     public class DebugResult
     {
         public bool IsCorrect { get; set; }
+        public bool RewardsGranted { get; set; }
         public string Title { get; set; } = "";
         public string DiagnosticMessage { get; set; } = "";
         public int ErrorLineNumber { get; set; } = -1;

@@ -14,7 +14,7 @@ namespace MindQuest.Core
     /// </summary>
     public class FirebaseService
     {
-        private static readonly HttpClient HttpClient = new HttpClient();
+        private static readonly System.Net.Http.HttpClient HttpClient = new System.Net.Http.HttpClient();
 
         // Developer sets this in project settings or config file
         public static string WebApiKey { get; set; } = "AIzaSyYOUR_FIREBASE_API_KEY_HERE";

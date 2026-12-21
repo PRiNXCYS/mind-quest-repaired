@@ -8,6 +8,7 @@ namespace MindQuest.Dialogue
         public string SpeakerTitle { get; set; } = "";
         public string Text { get; set; } = "";
         public string PortraitCode { get; set; } = "compiler";
+        public string? ActionTag { get; set; }
         public List<DialogueChoice> Choices { get; set; } = new();
     }
 

@@ -85,8 +85,11 @@ namespace MindQuest.Debugging
             if (result.IsCorrect)
             {
                 TerminalOutput.Text += $"\n[color=#00ff66]✔ {result.Title}[/color]\n" +
-                                       $"[color=#aaffaa]{result.DiagnosticMessage}[/color]\n" +
-                                       $"[color=#ffd700]Rewards: +{GameManager.Instance.ActiveMission?.XpReward} XP, +{GameManager.Instance.ActiveMission?.GoldReward} Gold![/color]";
+                                       $"[color=#aaffaa]{result.DiagnosticMessage}[/color]";
+                if (result.RewardsGranted)
+                {
+                    TerminalOutput.Text += $"\n[color=#ffd700]Rewards: +{GameManager.Instance.ActiveMission?.XpReward} XP, +{GameManager.Instance.ActiveMission?.GoldReward} Gold![/color]";
+                }
             }
             else
             {

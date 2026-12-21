@@ -1,117 +1,36 @@
-# 🎮 MIND QUEST: MASTER DEBUGGER
-> *The Complete Cyberpunk Pixel-Art Educational RPG & Real Debugging Simulator*
+# Mind Quest repair workspace
 
-Built with **Godot 4 (.NET / C#)**, **VS Code**, and **Firebase**.
+This repository contains two versions of Mind Quest. The Godot project is at the repository root; the standalone browser game is in `MY_PROGRAMMING_GAME/`. The browser project is included as regular files so cloning this repository does not depend on the broken submodule metadata in the original `GAME` repository.
 
----
+## Godot version
 
-## 🌟 Overview & Architecture
+Requirements: Godot 4.3 .NET and the .NET 8 SDK.
 
-Mind Quest is an educational RPG designed to teach **Critical Thinking, Problem Solving, Real Debugging, and Programming Logic** through interactive code repair—**no multiple-choice shortcuts**.
-
-```
-mind-quest-godot/
-├── .vscode/                 # VS Code launch tasks, settings & extension recommendations
-│   ├── launch.json          # F5 Godot Debugging configuration
-│   ├── tasks.json           # Dotnet build task
-│   ├── settings.json        # Godot executable binding
-│   └── extensions.json      # C# Dev Kit & Godot Tools
-├── Assets/
-│   └── Shaders/             # Pixel CRT scanlines, chromatic aberration, vignette
-├── Data/
-│   └── missions_database.json # Curated and generated 2000+ mission presets
-├── Deploy/
-│   ├── build_windows.bat    # Automated Windows .exe compilation & export
-│   └── build_android.bat    # Automated Android .apk compilation & export
-├── Scenes/
-│   └── Main.tscn            # Master Godot Scene (HUD, Screens, CRT shader)
-├── Scripts/
-│   ├── Account/             # Feature 1: Account registration, Firebase OAuth, login
-│   ├── Character/           # Feature 2: 20+ Hairstyles, eyes, outfits, modular pixel layers
-│   ├── Progression/         # Feature 3, 9, 11: 1500 Levels, Kingdoms, World Map, Achievements
-│   ├── Missions/            # Feature 4, 6: 2000+ Quests, Main/Side/Daily, Progressive difficulty
-│   ├── Debugging/           # Feature 5: Real Code Editor, AST Validator, Test Runner
-│   ├── SkillTree/           # Feature 7: RPG Skill Tree (Variable Tracker, Syntax Scanner, etc.)
-│   ├── Inventory/           # Feature 8: Debug Crystals, Logic Potions, XP Potions, Scrolls
-│   ├── Equipment/           # Feature 10: Basic Keyboard to Debugger Core
-│   ├── Dialogue/            # Feature 12: NPC Dialogue (Elder Compiler, Oracle, Guardian, Architect)
-│   ├── Boss/                # Feature 13: Java Bug Emperor, Shadow Serpent, Ultimate Bug King
-│   ├── Core/                # Feature 14, 15: GameManager, Encrypted Local & Cloud Save System
-│   └── UI/                  # UIManager coordinating all landscape screens
-├── export_presets.cfg       # Production export presets for Windows Desktop & Android APK
-├── MindQuest.csproj         # C# project targeting net8.0 with Godot.NET.Sdk
-└── project.godot            # Godot 4 project configuration (Landscape 1280x720)
+```powershell
+dotnet restore MindQuest.csproj
+dotnet build MindQuest.csproj --no-restore
 ```
 
----
+Open this folder in Godot .NET and run `Scenes/Main.tscn`. Choose **Play Offline / Guest** to start without Firebase. Email sign-in requires a Firebase project and API key; Google sign-in is disabled until OAuth is implemented.
 
-## 🛠️ Step-by-Step Setup in VS Code
+## Browser version
 
-### Step 1: Install Required Prerequisites (One-Time)
-1. **.NET 8.0 SDK**:
-   - Download and install the [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
-   - Verify by running `dotnet --version` in terminal.
-2. **Godot 4 .NET (C# version)**:
-   - Download **Godot Engine - .NET** (e.g. `Godot_v4.3-stable_mono_win64.zip`) from [godotengine.org](https://godotengine.org/download).
-   - Extract to `C:\Program Files\Godot\` or your preferred tools folder.
-3. **VS Code Extensions**:
-   - Open VS Code.
-   - Install **C# Dev Kit** (or **C#** by Microsoft).
-   - Install **Godot Tools** (by geequlim).
+No npm install is needed. From this folder:
 
-### Step 2: Open Project in VS Code
-Open your terminal or command prompt and run:
-```bash
-code "C:\Users\louise\.gemini\antigravity\scratch\mind-quest-godot"
-```
-Or open VS Code, click **File > Open Folder**, and select `mind-quest-godot`.
-
-### Step 3: Configure Godot Path in VS Code
-In `.vscode/settings.json`, confirm the path points to your `Godot_v4.*_mono_win64.exe`:
-```json
-{
-  "godotTools.editorPath.godot4": "C:/Program Files/Godot/Godot_v4.3-stable_mono_win64/Godot_v4.3-stable_mono_win64.exe"
-}
+```powershell
+cd MY_PROGRAMMING_GAME
+python -m http.server 3000
 ```
 
-### Step 4: Run & Debug with F5
-- Press **F5** (or click **Run > Start Debugging**).
-- VS Code automatically compiles the C# solution using `dotnet build` and launches Godot!
+Open `http://localhost:3000`. The browser game saves progress in local storage. A completed mission can be replayed, but it only grants rewards once.
 
----
+## Repairs in this copy
 
-## ☁️ Firebase Cloud Setup
+- Removed the missing submodule dependency and included the browser game directly.
+- Fixed Godot C# compile errors and removed generated `.godot` files from version control.
+- Initialized Godot services before child UI nodes access them.
+- Wired offline play, a next-mission button, mission loading, and the desktop account form.
+- Prevented repeat mission submissions from farming XP and gold while preserving boss damage.
+- Prevented browser double-submit and repeat-clear reward farming.
 
-1. Go to the [Firebase Console](https://console.firebase.google.com/) and create a project (e.g. `mind-quest-debugger`).
-2. Go to **Project Settings > General** and copy your **Web API Key**.
-3. Go to **Authentication > Sign-in method**:
-   - Enable **Email/Password**.
-   - Enable **Google** (for optional shortcut login).
-4. Go to **Firestore Database** and create a database in **Test mode** (or standard rules).
-5. Open `Scripts/Core/FirebaseService.cs` and replace the placeholder API key:
-   ```csharp
-   public static string WebApiKey { get; set; } = "AIzaSyYOUR_ACTUAL_FIREBASE_KEY";
-   public static string ProjectId { get; set; } = "your-firebase-project-id";
-   ```
-*(Note: If no Firebase key is entered, Mind Quest automatically runs in offline encrypted local save mode!)*
-
----
-
-## 🚀 Building & Deploying
-
-### Deploying for Windows (.exe)
-1. Run the included build script:
-   ```bash
-   cd "C:\Users\louise\.gemini\antigravity\scratch\mind-quest-godot"
-   .\Deploy\build_windows.bat
-   ```
-2. Your standalone executable and game data will be in `Deploy/Windows/MindQuest_MasterDebugger.exe`.
-
-### Deploying for Android (.apk)
-1. In Godot, install **Android Build Template** via **Project > Install Android Build Template**.
-2. Run the build script:
-   ```bash
-   cd "C:\Users\louise\.gemini\antigravity\scratch\mind-quest-godot"
-   .\Deploy\build_android.bat
-   ```
-3. Your installer will be in `Deploy/Android/MindQuest_MasterDebugger.apk`.
+The source projects were provided from `louisemartinerine/GAME` and `louisemartinerine/MY_PROGRAMMING_GAME` for repair. This copy preserves their attribution.

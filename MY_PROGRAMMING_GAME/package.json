@@ -1,0 +1,20 @@
+{
+  "name": "mind-quest-debugging-zone",
+  "version": "1.0.0",
+  "description": "Mind Quest: World 6 - Debugging Zone. A cyberpunk pixel-art educational debugging game.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve -s . -l 3000",
+    "dev": "npx serve -s . -l 3000"
+  },
+  "keywords": [
+    "game",
+    "pixel-art",
+    "cyberpunk",
+    "debugging",
+    "educational",
+    "programming"
+  ],
+  "author": "Vibe Coder & Antigravity",
+  "license": "MIT"
+}

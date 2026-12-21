@@ -19,7 +19,7 @@ script = ExtResource("1_game_manager")
 [node name="AudioManager" type="Node" parent="."]
 script = ExtResource("4_audio_manager")
 
-[node name="UIManager" type="Control" parent="." node_paths=PackedStringArray("LoginScreen", "WorldMapScreen", "DebuggingArenaScreen", "LevelLabel", "XpLabel", "GoldLabel", "TitleLabel", "XpProgressBar")]
+[node name="UIManager" type="Control" parent="." node_paths=PackedStringArray("LoginScreen", "WorldMapScreen", "DebuggingArenaScreen", "BossBattleScreen", "LevelLabel", "XpLabel", "GoldLabel", "TitleLabel", "XpProgressBar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,6 +30,7 @@ script = ExtResource("2_ui_manager")
 LoginScreen = NodePath("Screens/LoginScreen")
 WorldMapScreen = NodePath("Screens/WorldMapScreen")
 DebuggingArenaScreen = NodePath("Screens/DebuggingArenaScreen")
+BossBattleScreen = NodePath("Screens/DebuggingArenaScreen")
 LevelLabel = NodePath("HUD/TopBar/MarginContainer/HBoxContainer/LevelLabel")
 XpLabel = NodePath("HUD/TopBar/MarginContainer/HBoxContainer/XpLabel")
 GoldLabel = NodePath("HUD/TopBar/MarginContainer/HBoxContainer/GoldLabel")
@@ -158,6 +159,12 @@ text = "⚡ Continue with Google (Shortcut)"
 [node name="GuestBtn" type="Button" parent="UIManager/Screens/LoginScreen/CenterContainer/VBoxContainer"]
 layout_mode = 2
 text = "Play Offline / Guest"
+
+[node name="AuthStatus" type="Label" parent="UIManager/Screens/LoginScreen/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Use offline play, or sign in with a configured Firebase project."
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="WorldMapScreen" type="Control" parent="UIManager/Screens"]
 visible = false

@@ -1,0 +1,16 @@
+# Godot and .NET generated files
+.godot/
+.bin/
+bin/
+obj/
+
+# Browser project dependencies and outputs
+MY_PROGRAMMING_GAME/node_modules/
+MY_PROGRAMMING_GAME/dist/
+MY_PROGRAMMING_GAME/coverage/
+
+# Local editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

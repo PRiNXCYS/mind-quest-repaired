@@ -11,6 +11,7 @@ using MindQuest.Equipment;
 using MindQuest.Inventory;
 using MindQuest.Missions;
 using MindQuest.Progression;
+using MindQuest.SkillTree;
 using Newtonsoft.Json;
 
 namespace MindQuest.Core
@@ -60,6 +61,7 @@ namespace MindQuest.Core
             if (Instance == null)
             {
                 Instance = this;
+                InitializeSubsystems();
             }
             else
             {
@@ -69,7 +71,6 @@ namespace MindQuest.Core
 
         public override async void _Ready()
         {
-            InitializeSubsystems();
             await SaveSys.LoadGameAsync(Firebase);
 
             // Determine starting scene based on save status
@@ -139,36 +140,35 @@ namespace MindQuest.Core
 
             if (result.IsCorrect)
             {
-                // Record bug fix
-                MissionMgr.RecordBugFixed(SaveSys.CurrentData, ActiveMission);
-
-                // Add XP & Gold
-                var lvlResult = ProgressionSystem.AddExperience(SaveSys.CurrentData, ActiveMission.XpReward);
-                SaveSys.CurrentData.Gold += ActiveMission.GoldReward;
-
-                if (ActiveMission.MissionId > SaveSys.CurrentData.HighestMissionCleared)
+                bool firstCompletion = ActiveMission.MissionId > SaveSys.CurrentData.HighestMissionCleared;
+                if (firstCompletion)
                 {
+                    MissionMgr.RecordBugFixed(SaveSys.CurrentData, ActiveMission);
+                    var lvlResult = ProgressionSystem.AddExperience(SaveSys.CurrentData, ActiveMission.XpReward);
+                    SaveSys.CurrentData.Gold += ActiveMission.GoldReward;
                     SaveSys.CurrentData.HighestMissionCleared = ActiveMission.MissionId;
-                }
 
-                if (lvlResult.leveledUp)
+                    if (lvlResult.leveledUp)
+                    {
+                        OnLevelUp?.Invoke(lvlResult.newLevel, lvlResult.unlockedTitle);
+                    }
+
+                    var unlockedAch = JsonConvert.DeserializeObject<HashSet<string>>(SaveSys.CurrentData.UnlockedAchievementsJson) ?? new HashSet<string>();
+                    AchievementManager.CheckMilestones(SaveSys.CurrentData, unlockedAch);
+                    SaveSys.CurrentData.UnlockedAchievementsJson = JsonConvert.SerializeObject(unlockedAch);
+
+                    _ = SaveSys.SaveGameAsync(Firebase);
+                    result.RewardsGranted = true;
+                }
+                else
                 {
-                    OnLevelUp?.Invoke(lvlResult.newLevel, lvlResult.unlockedTitle);
+                    result.DiagnosticMessage += "\nThis mission is already complete; repeat attempts do not grant more rewards.";
                 }
 
-                // If in Boss battle, apply damage
                 if (CurrentState == GameState.BossBattle)
                 {
                     BossMgr.ApplyPlayerBugFixDamage(500);
                 }
-
-                // Check achievements
-                var unlockedAch = JsonConvert.DeserializeObject<HashSet<string>>(SaveSys.CurrentData.UnlockedAchievementsJson) ?? new HashSet<string>();
-                AchievementManager.CheckMilestones(SaveSys.CurrentData, unlockedAch);
-                SaveSys.CurrentData.UnlockedAchievementsJson = JsonConvert.SerializeObject(unlockedAch);
-
-                // Auto-save progress
-                _ = SaveSys.SaveGameAsync(Firebase);
             }
             else
             {

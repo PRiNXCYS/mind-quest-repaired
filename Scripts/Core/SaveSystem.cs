@@ -104,7 +104,7 @@ namespace MindQuest.Core
 
                 // 1. Save locally with AES encryption
                 byte[] encryptedData = EncryptStringToBytes(plainJson, CryptoKey, CryptoIV);
-                using var file = FileAccess.Open(LocalSaveFileName, FileAccess.ModeFlags.Write);
+                using var file = Godot.FileAccess.Open(LocalSaveFileName, Godot.FileAccess.ModeFlags.Write);
                 if (file != null)
                 {
                     file.StoreBuffer(encryptedData);
@@ -152,9 +152,9 @@ namespace MindQuest.Core
                 }
 
                 // 2. Fallback to Local Encrypted Save
-                if (FileAccess.FileExists(LocalSaveFileName))
+                if (Godot.FileAccess.FileExists(LocalSaveFileName))
                 {
-                    using var file = FileAccess.Open(LocalSaveFileName, FileAccess.ModeFlags.Read);
+                    using var file = Godot.FileAccess.Open(LocalSaveFileName, Godot.FileAccess.ModeFlags.Read);
                     if (file != null)
                     {
                         byte[] buffer = file.GetBuffer((long)file.GetLength());
